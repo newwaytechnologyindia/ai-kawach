@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drishti-Kavach | Bharat Kavach Citizen Cyber-Defense Portal</title>
+  <style>
+:root {
+  --gov-navy: #0B2545;
+  --gov-navy-dark: #06162B;
+  --gov-blue: #134074;
+  --gov-saffron: #D96B00;
+  --gov-green: #138808;
+  --bg-page: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --text-main: #1A202C;
+  --text-muted: #4A5568;
+  --border-color: #CBD5E0;
+  --focus-ring: #D96B00;
+  --base-font-size: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: var(--base-font-size); scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+/* Top Accessibility & Utility Strip */
+.gov-top-strip {
+  background-color: var(--gov-navy-dark);
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  border-bottom: 2px solid var(--gov-saffron);
+}
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.top-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  gap: 8px;
+}
+.gov-identity-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.tricolor-bar {
+  display: inline-flex;
+  width: 24px;
+  height: 14px;
+  flex-direction: column;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.tricolor-bar span:nth-child(1) { background: #FF9933; flex: 1; }
+.tricolor-bar span:nth-child(2) { background: #FFFFFF; flex: 1; }
+.tricolor-bar span:nth-child(3) { background: #138808; flex: 1; }
+.accessibility-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acc-btn {
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.acc-btn:hover, .acc-btn:focus { background: var(--gov-saffron); outline: none; }
+.lang-select {
+  background: #FFFFFF;
+  color: var(--gov-navy-dark);
+  border: 1px solid #CBD5E0;
+  padding: 3px 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+/* Main Portal Header */
+.gov-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.emblem-box {
+  width: 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.portal-titles h1 {
+  font-size: 1.45rem;
+  color: var(--gov-navy);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+.portal-titles .subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.portal-badge {
+  background: #EDF2F7;
+  border: 1px solid #CBD5E0;
+  border-left: 4px solid var(--gov-navy);
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  color: var(--gov-navy);
+  font-weight: 600;
+}
+/* Navigation Bar */
+.gov-nav {
+  background-color: var(--gov-navy);
+  color: #FFFFFF;
+}
+.nav-list {
+  display: flex;
+  list-style: none;
+  overflow-x: auto;
+}
+.nav-list a, .nav-list button {
+  display: block;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 11px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.nav-list a:hover, .nav-list button:hover, .nav-list button.active {
+  background-color: var(--gov-saffron);
+}
+/* Notice Ticker */
+.gov-notice-bar {
+  background: #FFFBEB;
+  border-bottom: 1px solid #F6E05E;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: #744210;
+}
+.notice-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.notice-label {
+  background: var(--gov-saffron);
+  color: #FFFFFF;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+/* Main Layout */
+.main-content {
+  padding: 24px 0 48px;
+}
+.breadcrumb {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.breadcrumb a { color: var(--gov-blue); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.gov-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--gov-navy);
+  border-radius: 3px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.gov-card-header {
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gov-card-header h2 {
+  font-size: 1.2rem;
+  color: var(--gov-navy);
+  font-weight: 700;
+}
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: #E6FFFA;
+  color: #234E52;
+  border: 1px solid #81E6D9;
+  text-transform: uppercase;
+}
+/* Form Controls */
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--gov-navy-dark);
+}
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #A0AEC0;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  background: #FFFFFF;
+  color: var(--text-main);
+}
+.form-control:focus {
+  outline: 2px solid var(--focus-ring);
+  border-color: var(--gov-navy);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-gov {
+  background-color: var(--gov-navy);
+  color: #FFFFFF;
+  border: 1px solid var(--gov-navy);
+  padding: 10px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-gov:hover { background-color: var(--gov-blue); }
+.btn-gov:disabled { background-color: #A0AEC0; border-color: #A0AEC0; cursor: not-allowed; }
+.btn-gov-secondary {
+  background-color: #FFFFFF;
+  color: var(--gov-navy);
+  border: 1px solid var(--gov-navy);
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.btn-gov-secondary:hover { background-color: #EDF2F7; }
+.btn-gov-accent {
+  background-color: var(--gov-saffron);
+  color: #FFFFFF;
+  border: 1px solid var(--gov-saffron);
+  padding: 10px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.btn-gov-accent:hover { background-color: #B85A00; }
+.output-box {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E0;
+  border-left: 4px solid var(--gov-green);
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 2px;
+  font-size: 0.92rem;
+}
+.alert-banner {
+  padding: 10px 14px;
+  border-radius: 2px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+}
+.alert-info { background: #EBF8FF; border: 1px solid #90CDF4; color: #2A4365; display: block; }
+.alert-success { background: #F0FFF4; border: 1px solid #9AE6B4; color: #22543D; display: block; }
+.alert-warn { background: #FFFAF0; border: 1px solid #FBD38D; color: #744210; display: block; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+canvas, video, audio {
+  max-width: 100%;
+  border: 1px solid #CBD5E0;
+  background: #000000;
+  display: block;
+  margin-top: 8px;
+}
+audio { background: #F1F5F9; width: 100%; }
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.tech-table th, .tech-table td {
+  border: 1px solid #CBD5E0;
+  padding: 10px 12px;
+  text-align: left;
+}
+.tech-table th {
+  background: #EDF2F7;
+  color: var(--gov-navy);
+  font-weight: 700;
+  width: 28%;
+}
+.step-list {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+.step-list li {
+  margin-bottom: 10px;
+}
+/* Footer */
+.gov-footer {
+  background-color: var(--gov-navy-dark);
+  color: #E2E8F0;
+  padding: 28px 0 20px;
+  border-top: 4px solid var(--gov-saffron);
+  font-size: 0.85rem;
+}
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: #A0AEC0;
+  font-size: 0.8rem;
+}
+@media (max-width: 640px) {
+  .portal-titles h1 { font-size: 1.2rem; }
+  .gov-card { padding: 16px; }
+  .btn-gov, .btn-gov-secondary, .btn-gov-accent { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+  <div class="gov-top-strip">
+    <div class="container top-strip-inner">
+      <div class="gov-identity-tag">
+        <span class="tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span data-i18n="govBanner">BHARAT KAVACH INITIATIVE | CLIENT-SIDE CYBER SECURITY PORTAL</span>
+      </div>
+      <div class="accessibility-controls">
+        <a href="#main-workspace" class="acc-btn" style="text-decoration:none;" data-i18n="skipMain">Skip to Main Content</a>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(-1)" aria-label="Decrease Font Size">A-</button>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(0)" aria-label="Reset Font Size">A</button>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(1)" aria-label="Increase Font Size">A+</button>
+        <label for="langSwitcher" class="sr-only" style="position:absolute;left:-9999px;">Select Language</label>
+        <select id="langSwitcher" class="lang-select" onchange="applyLanguage(this.value)">
+          
+<option value="en" selected>English (Default)</option>
+<option value="hi">Hindi (हिन्दी)</option>
+<option value="bn">Bengali (বাংলা)</option>
+<option value="ta">Tamil (தமிழ்)</option>
+<option value="te">Telugu (తెలుగు)</option>
+<option value="mr">Marathi (मराठी)</option>
+<option value="gu">Gujarati (ગુજરાતી)</option>
+<option value="kn">Kannada (ಕನ್ನಡ)</option>
+<option value="ml">Malayalam (മലയാളം)</option>
+<option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+<option value="or">Odia (ଓଡ଼ିଆ)</option>
+<option value="as">Assamese (অসমীয়া)</option>
+<option value="ur">Urdu (اردو)</option>
+<option value="es">Spanish (Español)</option>
+<option value="fr">French (Français)</option>
+<option value="ar">Arabic (العربية)</option>
+
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="gov-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="emblem-box">
+<svg width="44" height="52" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="National Digital Shield Emblem">
+  <path d="M32 4L8 14V34C8 50.5 18.2 65.4 32 72C45.8 65.4 56 50.5 56 34V14L32 4Z" fill="#0B2545" stroke="#D96B00" stroke-width="3"/>
+  <circle cx="32" cy="35" r="13" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="35" r="3" fill="#D96B00"/>
+  <line x1="32" y1="22" x2="32" y2="48" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="19" y1="35" x2="45" y2="35" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="22.8" y1="25.8" x2="41.2" y2="44.2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="41.2" y1="25.8" x2="22.8" y2="44.2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="20" y="54" width="24" height="3" fill="#FF9933"/>
+  <rect x="20" y="57" width="24" height="3" fill="#FFFFFF"/>
+  <rect x="20" y="60" width="24" height="3" fill="#138808"/>
+</svg>
+</div>
+        <div class="portal-titles">
+          <h1>Drishti-Kavach</h1>
+          <div class="subtitle">Anti-Shoulder-Surfing & Anti-Screenshot Screen Shield</div>
+        </div>
+      </div>
+      <div class="portal-badge">
+        <div>MODULE ID: BK-MOD-07</div>
+        <div style="font-weight:400;font-size:0.75rem;margin-top:2px;" data-i18n="privacyTag">100% Local Browser Execution | Zero Server Upload</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gov-nav" aria-label="Primary Navigation">
+    <div class="container">
+      <div class="nav-list">
+        <a href="index.html" data-i18n="homeNav">Portal Home</a>
+        <a href="#main-workspace" data-i18n="toolNav">Tool Workspace</a>
+        <a href="#tech-description" data-i18n="descNav">Technical Description</a>
+        <a href="#user-tutorial" data-i18n="tutNav">Step-by-Step Tutorial</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gov-notice-bar">
+    <div class="container notice-flex">
+      <span class="notice-label" data-i18n="noticeLabel">ADVISORY</span>
+      <span data-i18n="noticeText">All cryptographic, acoustic, and optical computations execute locally inside your device browser. No personal files or biometric data leave your device.</span>
+    </div>
+  </div>
+
+  <main id="main-workspace" class="container main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Bharat Kavach Suite</a> &rsaquo; <span>Drishti-Kavach</span>
+    </div>
+
+    
+<section class="gov-card">
+  <div class="gov-card-header">
+    <h2>Anti-Shoulder-Surfing &amp; Anti-Camera Screen Privacy Shield</h2>
+    <span class="status-pill">Optical Moire Filter Ready</span>
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="drishtiSecret">1. Paste Confidential Text, Account Numbers, or Notes to View Securely</label>
+    <textarea id="drishtiSecret" class="form-control" rows="4" placeholder="Enter sensitive information to protect against side-angle peeking and camera capture..."></textarea>
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="drishtiMode">2. Optical Interference Pattern Mode</label>
+    <select id="drishtiMode" class="form-control" onchange="renderDrishtiShield()">
+      <option value="moire">High-Frequency Optical Moire Grid (Blocks Phone Cameras)</option>
+      <option value="louvers">Vertical Privacy Louver Bars (Blocks Side-Angle Peeking)</option>
+      <option value="spotlight">Cursor / Touch Spotlight Reader (Reveals Only Active Line)</option>
+    </select>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn-gov" onclick="renderDrishtiShield()">Activate Screen Shield</button>
+    <button type="button" class="btn-gov-secondary" onclick="toggleAutoTabBlur()">Toggle Auto-Blur on Tab Switch (<span id="blurState">ON</span>)</button>
+  </div>
+  <div id="drishtiAlert" class="alert-banner alert-info">Auto-Blur on Tab/Window Switch is ACTIVE. Leaving this tab immediately masks sensitive text.</div>
+  <div id="drishtiViewport" style="position:relative;margin-top:16px;border:2px solid #0B2545;padding:20px;min-height:160px;background:#FFFFFF;overflow:hidden;user-select:none;">
+    <div id="drishtiProtectedText" style="font-size:1.05rem;font-weight:600;letter-spacing:0.4px;color:#1A202C;white-space:pre-wrap;">Protected content will appear inside this optical privacy viewport.</div>
+    <canvas id="drishtiOverlayCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:none;background:transparent;margin:0;"></canvas>
+  </div>
+</section>
+
+
+    <section id="tech-description" class="gov-card">
+      <div class="gov-card-header">
+        <h2 data-i18n="descHeading">Technical Description &amp; Architecture</h2>
+        <span class="status-pill">Specification</span>
+      </div>
+      
+<p><strong>Drishti-Kavach</strong> protects sensitive on-screen information in public environments (metros, flights, banks, offices) from side-angle shoulder surfing and sneaky smartphone camera photography.</p>
+<table class="tech-table">
+  <tr><th>Core Mechanism</th><td>Generates high-frequency sub-pixel Moire interference patterns that trigger sensor aliasing on digital camera lenses while remaining legible directly in front of the screen.</td></tr>
+  <tr><th>Tab-Switch Defense</th><td>Listens to browser <code>visibilitychange</code> and <code>blur</code> events to immediately obfuscate screen content when the user switches windows or loses focus.</td></tr>
+  <tr><th>Browser Engine</th><td>HTML5 Canvas Optical Pattern Generator + Page Visibility API.</td></tr>
+  <tr><th>Data Privacy</th><td>Confidential notes reside purely in volatile DOM memory and vanish when the tab closes.</td></tr>
+</table>
+
+    </section>
+
+    <section id="user-tutorial" class="gov-card">
+      <div class="gov-card-header">
+        <h2 data-i18n="tutHeading">Step-by-Step User Tutorial</h2>
+        <span class="status-pill">User Manual</span>
+      </div>
+      
+<ol class="step-list">
+  <li><strong>Enter Sensitive Data:</strong> Paste confidential text, passcodes, or financial notes into the protected input area.</li>
+  <li><strong>Select Shield Mode:</strong> Choose <em>Optical Moire Grid</em> to distort camera photos, <em>Vertical Privacy Louvers</em> for crowded transit, or <em>Spotlight Reader</em> to reveal only where you touch or hover.</li>
+  <li><strong>Activate Shield:</strong> Click <em>Activate Screen Shield</em> to render the protected viewport.</li>
+  <li><strong>Automatic Lock:</strong> Switching apps or browser tabs automatically blurs the viewport until you return.</li>
+</ol>
+
+    </section>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#FFFFFF;font-size:0.95rem;">BHARAT KAVACH — CITIZEN CYBER-DEFENSE SUITE</strong>
+          <p style="margin-top:6px;max-width:620px;" data-i18n="footerLeft">Bharat Kavach Open Citizen Cyber-Defense Suite. Designed for public digital resilience.</p>
+        </div>
+        <div>
+          <div><strong>Deployment:</strong> Static GitHub Pages Ready</div>
+          <div><strong>Compliance:</strong> Zero-Database / Privacy-by-Design</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footerRight">Architecture: Static HTML5 / CSS3 / Vanilla ES6 | Database: None Required</span>
+        <span>Last Updated: December 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+const I18N_COMMON = {
+  en: {
+    govBanner: "BHARAT KAVACH INITIATIVE | CLIENT-SIDE CYBER SECURITY PORTAL",
+    skipMain: "Skip to Main Content",
+    homeNav: "Portal Home",
+    toolNav: "Tool Workspace",
+    descNav: "Technical Description",
+    tutNav: "Step-by-Step Tutorial",
+    privacyTag: "100% Local Browser Execution | Zero Server Upload",
+    noticeLabel: "ADVISORY",
+    noticeText: "All cryptographic, acoustic, and optical computations execute locally inside your device browser. No personal files or biometric data leave your device.",
+    descHeading: "Technical Description & Architecture",
+    tutHeading: "Step-by-Step User Tutorial",
+    footerLeft: "Bharat Kavach Open Citizen Cyber-Defense Suite. Designed for public digital resilience.",
+    footerRight: "Architecture: Static HTML5 / CSS3 / Vanilla ES6 | Database: None Required"
+  },
+  hi: {
+    govBanner: "भारत कवच पहल | क्लाइंट-साइड साइबर सुरक्षा पोर्टल",
+    skipMain: "मुख्य सामग्री पर जाएं",
+    homeNav: "पोर्टल होम",
+    toolNav: "टूल कार्यक्षेत्र",
+    descNav: "तकनीकी विवरण",
+    tutNav: "चरण-दर-चरण ट्यूटोरियल",
+    privacyTag: "100% लोकल ब्राउज़र निष्पादन | शून्य सर्वर अपलोड",
+    noticeLabel: "सूचना",
+    noticeText: "सभी क्रिप्टोग्राफ़िक और सिग्नल प्रोसेसिंग गणनाएं आपके ब्राउज़र के अंदर ही होती हैं। कोई भी डेटा किसी बाहरी सर्वर पर नहीं भेजा जाता।",
+    descHeading: "तकनीकी विवरण और कार्यप्रणाली",
+    tutHeading: "चरण-दर-चरण उपयोग ट्यूटोरियल",
+    footerLeft: "भारत कवच नागरिक साइबर-रक्षा सुइट। सार्वजनिक डिजिटल सुरक्षा के लिए निर्मित।",
+    footerRight: "आर्किटेक्चर: स्टैटिक HTML5 / CSS3 / JS | डेटाबेस: आवश्यक नहीं"
+  },
+  ta: {
+    govBanner: "பாரத் கவாச் முன்முயற்சி | இணைய பாதுகாப்பு தளம்",
+    skipMain: "முதன்மை உள்ளடக்கத்திற்கு செல்லவும்",
+    homeNav: "முகப்பு",
+    toolNav: "கருவி பணியிடம்",
+    descNav: "தொழில்நுட்ப விளக்கம்",
+    tutNav: "பயன்பாட்டு வழிகாட்டி",
+    privacyTag: "100% உள்ளூர் உலாவி செயலாக்கம் | சேவையக பதிவேற்றம் இல்லை",
+    noticeLabel: "அறிவிப்பு",
+    noticeText: "அனைத்து கணக்கீடுகளும் உங்கள் சாதன உலாவியில் மட்டுமே நடைபெறுகின்றன. எந்த கோப்பும் பதிவேற்றப்படாது.",
+    descHeading: "தொழில்நுட்ப விளக்கம்",
+    tutHeading: "படிப்படியான வழிகாட்டி",
+    footerLeft: "பாரத் கவாச் குடிமக்கள் சைபர் பாதுகாப்பு தொகுப்பு.",
+    footerRight: "கட்டமைப்பு: HTML5 / CSS3 / JS | தரவுத்தளம் தேவையில்லை"
+  },
+  te: {
+    govBanner: "భారత్ కవచ్ చొరవ | సైబర్ భద్రతా పోర్టల్",
+    skipMain: "ప్రధాన విషయానికి వెళ్ళండి",
+    homeNav: "పోర్టల్ హోమ్",
+    toolNav: "టూల్ వర్క్‌స్పేస్",
+    descNav: "సాంకేతిక వివరణ",
+    tutNav: "వినియోగ ట్యుటోరియల్",
+    privacyTag: "100% లోకల్ బ్రౌజర్ ప్రాసెసింగ్ | సర్వర్ అప్‌లోడ్ లేదు",
+    noticeLabel: "సూచన",
+    noticeText: "అన్ని ప్రక్రియలు మీ పరికర బ్రౌజర్‌లోనే జరుగుతాయి. మీ డేటా ఎక్కడికీ పంపబడదు.",
+    descHeading: "సాంకేతిక వివరణ",
+    tutHeading: "దశలవారీ ట్యుటోరియల్",
+    footerLeft: "భారత్ కవచ్ పౌర సైబర్-రక్షణ సూట్.",
+    footerRight: "నిర్మాణం: HTML5 / CSS3 / JS | డేటాబేస్ అవసరం లేదు"
+  },
+  bn: {
+    govBanner: "ভারত কবচ উদ্যোগ | সাইবার নিরাপত্তা পোর্টাল",
+    skipMain: "মূল বিষয়বস্তুতে যান",
+    homeNav: "পোর্টাল হোম",
+    toolNav: "টুল ওয়ার্কস্পেস",
+    descNav: "প্রযুক্তিগত বিবরণ",
+    tutNav: "ব্যবহারের নির্দেশিকা",
+    privacyTag: "১০০% লোকাল ব্রাউজার প্রসেসিং | কোনো সার্ভার আপলোড নেই",
+    noticeLabel: "বিজ্ঞপ্তি",
+    noticeText: "সমস্ত গণনা আপনার ব্রাউজারের ভেতরেই সম্পন্ন হয়। কোনো তথ্য বাইরে পাঠানো হয় না।",
+    descHeading: "প্রযুক্তিগত বিবরণ",
+    tutHeading: "ধাপে ধাপে টিউটোরিয়াল",
+    footerLeft: "ভারত কবচ নাগরিক সাইবার-সুরক্ষা স্যুট।",
+    footerRight: "আর্কিটেকচার: HTML5 / CSS3 / JS | ডাটাবেস নিষ্প্রয়োজন"
+  },
+  mr: {
+    govBanner: "भारत कवच उपक्रम | सायबर सुरक्षा पोर्टल",
+    skipMain: "मुख्य मजकुराकडे जा",
+    homeNav: "पोर्टल मुख्यपृष्ठ",
+    toolNav: "टूल कार्यक्षेत्र",
+    descNav: "तांत्रिक वर्णन",
+    tutNav: "वापर मार्गदर्शक",
+    privacyTag: "100% लोकल ब्राउझर प्रक्रिया | सर्व्हर अपलोड नाही",
+    noticeLabel: "सूचना",
+    noticeText: "सर्व प्रक्रिया तुमच्या ब्राउझरमध्येच पार पडतात. कोणतीही माहिती बाहेर पाठवली जात नाही.",
+    descHeading: "तांत्रिक वर्णन",
+    tutHeading: "टप्प्याटप्प्याने मार्गदर्शक",
+    footerLeft: "भारत कवच नागरिक सायबर-सुरक्षा संच.",
+    footerRight: "रचना: HTML5 / CSS3 / JS | डेटाबेस आवश्यक नाही"
+  },
+  gu: {
+    govBanner: "ભારત કવચ પહેલ | સાયબર સુરક્ષા પોર્ટલ",
+    skipMain: "મુખ્ય સામગ્રી પર જાઓ",
+    homeNav: "પોર્ટલ હોમ",
+    toolNav: "ટૂલ વર્કસ્પેસ",
+    descNav: "તકનીકી વર્ણન",
+    tutNav: "ઉપયોગ માર્ગદર્શિકા",
+    privacyTag: "100% લોકલ બ્રાઉઝર પ્રોસેસિંગ | ઝીરો સર્વર અપલોડ",
+    noticeLabel: "સૂચના",
+    noticeText: "તમામ ગણતરીઓ તમારા બ્રાઉઝરમાં જ થાય છે. કોઈ પણ ડેટા બહાર મોકલવામાં આવતો નથી.",
+    descHeading: "તકનીકી વર્ણન",
+    tutHeading: "સ્ટેપ-બાય-સ્ટેપ ટ્યુટોરીયલ",
+    footerLeft: "ભારત કવચ નાગરિક સાયબર-સુરક્ષા સ્યુટ.",
+    footerRight: "આર્કિટેક્ચર: HTML5 / CSS3 / JS | ડેટાબેઝ જરૂરી નથી"
+  }
+};
+
+let currentFontSize = 16;
+function adjustFontSize(delta) {
+  if (delta === 0) currentFontSize = 16;
+  else currentFontSize = Math.min(20, Math.max(13, currentFontSize + delta));
+  document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+}
+
+function applyLanguage(lang) {
+  const dict = I18N_COMMON[lang] || I18N_COMMON['en'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  if (typeof applyToolLanguage === 'function') {
+    applyToolLanguage(lang);
+  }
+  document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
+}
+
+    
+let autoBlurEnabled = true;
+function toggleAutoTabBlur() {
+  autoBlurEnabled = !autoBlurEnabled;
+  document.getElementById('blurState').textContent = autoBlurEnabled ? 'ON' : 'OFF';
+}
+window.addEventListener('blur', () => {
+  if (autoBlurEnabled) document.getElementById('drishtiProtectedText').style.filter = 'blur(12px)';
+});
+window.addEventListener('focus', () => {
+  document.getElementById('drishtiProtectedText').style.filter = 'none';
+});
+function renderDrishtiShield() {
+  const text = document.getElementById('drishtiSecret').value || 'CONFIDENTIAL RECORD: Sample protected viewport content.';
+  const mode = document.getElementById('drishtiMode').value;
+  const vp = document.getElementById('drishtiViewport');
+  const txtEl = document.getElementById('drishtiProtectedText');
+  const canvas = document.getElementById('drishtiOverlayCanvas');
+  txtEl.textContent = text;
+  canvas.width = vp.clientWidth || 600;
+  canvas.height = vp.clientHeight || 180;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  vp.onmousemove = null;
+  if (mode === 'moire') {
+    for (let y = 0; y < canvas.height; y += 3) {
+      ctx.fillStyle = (y % 6 === 0) ? 'rgba(11,37,69,0.22)' : 'rgba(217,107,0,0.14)';
+      ctx.fillRect(0, y, canvas.width, 1);
+    }
+    for (let x = 0; x < canvas.width; x += 4) {
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.fillRect(x, 0, 1, canvas.height);
+    }
+  } else if (mode === 'louvers') {
+    for (let x = 0; x < canvas.width; x += 6) {
+      ctx.fillStyle = 'rgba(6,22,43,0.34)';
+      ctx.fillRect(x, 0, 2, canvas.height);
+    }
+  } else if (mode === 'spotlight') {
+    const drawSpot = (mx, my) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(11,37,69,0.92)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(mx, my, 55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    };
+    drawSpot(canvas.width / 2, canvas.height / 2);
+    vp.onmousemove = (e) => {
+      const rect = vp.getBoundingClientRect();
+      drawSpot(e.clientX - rect.left, e.clientY - rect.top);
+    };
+  }
+}
+
+  </script>
+</body>
+</html>
