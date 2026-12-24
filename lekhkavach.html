@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lekh-Kavach | Bharat Kavach Citizen Cyber-Defense Portal</title>
+  <title>Lekh-Kavach | Bharat Kavach by Ofbuzz Technology</title>
   <style>
 :root {
   --gov-navy: #0B2545;
@@ -27,7 +27,42 @@ body {
   color: var(--text-main);
   line-height: 1.6;
 }
-/* Top Accessibility & Utility Strip */
+.onscreen-toast {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  max-width: 560px;
+  margin: 0 auto;
+  z-index: 10000;
+  padding: 12px 16px;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-left: 5px solid var(--gov-navy);
+  background: #FFFFFF;
+  color: var(--gov-navy-dark);
+}
+.onscreen-toast.show { display: flex; }
+.onscreen-toast.info { background: #EBF8FF; border-color: #2B6CB0; color: #1A365D; }
+.onscreen-toast.success { background: #F0FFF4; border-color: #2F855A; color: #1C4532; }
+.onscreen-toast.warn { background: #FFFAF0; border-color: #C05621; color: #652B19; }
+.toast-close {
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
 .gov-top-strip {
   background-color: var(--gov-navy-dark);
   color: #FFFFFF;
@@ -35,7 +70,7 @@ body {
   border-bottom: 2px solid var(--gov-saffron);
 }
 .container {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -44,7 +79,7 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
+  padding: 7px 0;
   gap: 8px;
 }
 .gov-identity-tag {
@@ -52,7 +87,6 @@ body {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  letter-spacing: 0.3px;
 }
 .tricolor-bar {
   display: inline-flex;
@@ -60,6 +94,7 @@ body {
   height: 14px;
   flex-direction: column;
   border: 1px solid rgba(255,255,255,0.4);
+  flex-shrink: 0;
 }
 .tricolor-bar span:nth-child(1) { background: #FF9933; flex: 1; }
 .tricolor-bar span:nth-child(2) { background: #FFFFFF; flex: 1; }
@@ -74,8 +109,8 @@ body {
   background: rgba(255,255,255,0.12);
   color: #FFFFFF;
   border: 1px solid rgba(255,255,255,0.3);
-  padding: 2px 8px;
-  font-size: 0.75rem;
+  padding: 3px 8px;
+  font-size: 0.78rem;
   cursor: pointer;
   border-radius: 2px;
 }
@@ -84,12 +119,12 @@ body {
   background: #FFFFFF;
   color: var(--gov-navy-dark);
   border: 1px solid #CBD5E0;
-  padding: 3px 8px;
-  font-size: 0.8125rem;
+  padding: 4px 10px;
+  font-size: 0.85rem;
   font-weight: 600;
   border-radius: 2px;
+  cursor: pointer;
 }
-/* Main Portal Header */
 .gov-header {
   background: #FFFFFF;
   border-bottom: 1px solid var(--border-color);
@@ -108,36 +143,42 @@ body {
   gap: 14px;
 }
 .emblem-box {
-  width: 48px;
-  height: 56px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  text-align: center;
+}
+.satyamev-text {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--gov-navy);
+  margin-top: 2px;
+  text-transform: uppercase;
 }
 .portal-titles h1 {
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   color: var(--gov-navy);
   font-weight: 700;
-  letter-spacing: -0.2px;
   line-height: 1.2;
 }
 .portal-titles .subtitle {
-  font-size: 0.875rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
   font-weight: 500;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .portal-badge {
   background: #EDF2F7;
   border: 1px solid #CBD5E0;
-  border-left: 4px solid var(--gov-navy);
-  padding: 8px 12px;
-  font-size: 0.8125rem;
+  border-left: 4px solid var(--gov-saffron);
+  padding: 8px 14px;
+  font-size: 0.84rem;
   color: var(--gov-navy);
   font-weight: 600;
 }
-/* Navigation Bar */
 .gov-nav {
   background-color: var(--gov-navy);
   color: #FFFFFF;
@@ -147,29 +188,26 @@ body {
   list-style: none;
   overflow-x: auto;
 }
-.nav-list a, .nav-list button {
+.nav-list a {
   display: block;
-  background: none;
-  border: none;
   color: #FFFFFF;
   text-decoration: none;
   padding: 11px 18px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
   border-right: 1px solid rgba(255,255,255,0.12);
 }
-.nav-list a:hover, .nav-list button:hover, .nav-list button.active {
+.nav-list a:hover {
   background-color: var(--gov-saffron);
 }
-/* Notice Ticker */
 .gov-notice-bar {
   background: #FFFBEB;
   border-bottom: 1px solid #F6E05E;
-  padding: 8px 0;
-  font-size: 0.85rem;
+  padding: 10px 0;
+  font-size: 0.92rem;
   color: #744210;
+  font-weight: 600;
 }
 .notice-flex {
   display: flex;
@@ -179,23 +217,62 @@ body {
 .notice-label {
   background: var(--gov-saffron);
   color: #FFFFFF;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   border-radius: 2px;
   flex-shrink: 0;
 }
-/* Main Layout */
+.hero-banner {
+  background: linear-gradient(135deg, #0B2545 0%, #134074 100%);
+  color: #FFFFFF;
+  padding: 26px 22px;
+  border-radius: 3px;
+  border-bottom: 4px solid var(--gov-saffron);
+  margin-bottom: 24px;
+}
+.hero-banner h2 {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.hero-banner p {
+  color: #E2E8F0;
+  max-width: 820px;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.metric-box {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 10px 14px;
+  border-radius: 2px;
+}
+.metric-box strong {
+  display: block;
+  font-size: 1.08rem;
+  color: #FBD38D;
+}
+.metric-box span {
+  font-size: 0.85rem;
+  color: #EDF2F7;
+}
 .main-content {
-  padding: 24px 0 48px;
+  padding: 22px 0 48px;
 }
 .breadcrumb {
-  font-size: 0.8125rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   margin-bottom: 16px;
 }
-.breadcrumb a { color: var(--gov-blue); text-decoration: none; }
+.breadcrumb a { color: var(--gov-blue); text-decoration: none; font-weight: 600; }
 .breadcrumb a:hover { text-decoration: underline; }
 .gov-card {
   background: var(--bg-card);
@@ -203,13 +280,13 @@ body {
   border-top: 4px solid var(--gov-navy);
   border-radius: 3px;
   padding: 22px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 .gov-card-header {
   border-bottom: 1px solid #E2E8F0;
   padding-bottom: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -217,12 +294,12 @@ body {
   gap: 8px;
 }
 .gov-card-header h2 {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   color: var(--gov-navy);
   font-weight: 700;
 }
 .status-pill {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 2px;
@@ -231,21 +308,20 @@ body {
   border: 1px solid #81E6D9;
   text-transform: uppercase;
 }
-/* Form Controls */
 .form-group { margin-bottom: 16px; }
 .form-label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   margin-bottom: 6px;
   color: var(--gov-navy-dark);
 }
 .form-control {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border: 1px solid #A0AEC0;
   border-radius: 2px;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   background: #FFFFFF;
   color: var(--text-main);
 }
@@ -263,12 +339,13 @@ body {
   background-color: var(--gov-navy);
   color: #FFFFFF;
   border: 1px solid var(--gov-navy);
-  padding: 10px 20px;
-  font-size: 0.92rem;
+  padding: 11px 20px;
+  font-size: 0.96rem;
   font-weight: 600;
   border-radius: 2px;
   cursor: pointer;
-  transition: background 0.15s;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn-gov:hover { background-color: var(--gov-blue); }
 .btn-gov:disabled { background-color: #A0AEC0; border-color: #A0AEC0; cursor: not-allowed; }
@@ -276,44 +353,75 @@ body {
   background-color: #FFFFFF;
   color: var(--gov-navy);
   border: 1px solid var(--gov-navy);
-  padding: 10px 18px;
-  font-size: 0.92rem;
+  padding: 11px 18px;
+  font-size: 0.96rem;
   font-weight: 600;
   border-radius: 2px;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn-gov-secondary:hover { background-color: #EDF2F7; }
 .btn-gov-accent {
   background-color: var(--gov-saffron);
   color: #FFFFFF;
   border: 1px solid var(--gov-saffron);
-  padding: 10px 20px;
-  font-size: 0.92rem;
+  padding: 11px 20px;
+  font-size: 0.96rem;
   font-weight: 600;
   border-radius: 2px;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn-gov-accent:hover { background-color: #B85A00; }
+.btn-gov-accent:disabled { background-color: #CBD5E0; border-color: #CBD5E0; color: #718096; cursor: not-allowed; }
 .output-box {
   background: #F8FAFC;
   border: 1px solid #CBD5E0;
   border-left: 4px solid var(--gov-green);
-  padding: 14px;
+  padding: 16px;
   margin-top: 16px;
   border-radius: 2px;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
+}
+.module-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E0;
+  border-left: 4px solid var(--gov-navy);
+  padding: 18px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.module-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.module-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #EDF2F7;
+  color: var(--gov-navy);
+  padding: 2px 8px;
+  border: 1px solid #CBD5E0;
+  border-radius: 2px;
 }
 .alert-banner {
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 2px;
-  margin-top: 12px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
   display: none;
 }
-.alert-info { background: #EBF8FF; border: 1px solid #90CDF4; color: #2A4365; display: block; }
-.alert-success { background: #F0FFF4; border: 1px solid #9AE6B4; color: #22543D; display: block; }
-.alert-warn { background: #FFFAF0; border: 1px solid #FBD38D; color: #744210; display: block; }
+.alert-info { background: #EBF8FF; border: 1px solid #90CDF4; border-left: 4px solid #2B6CB0; color: #1A365D; display: block; }
+.alert-success { background: #F0FFF4; border: 1px solid #9AE6B4; border-left: 4px solid #2F855A; color: #1C4532; display: block; }
+.alert-warn { background: #FFFAF0; border: 1px solid #FBD38D; border-left: 4px solid #C05621; color: #652B19; display: block; }
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -327,93 +435,75 @@ canvas, video, audio {
   margin-top: 8px;
 }
 audio { background: #F1F5F9; width: 100%; }
-.tech-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 12px;
-  font-size: 0.9rem;
-}
-.tech-table th, .tech-table td {
-  border: 1px solid #CBD5E0;
-  padding: 10px 12px;
-  text-align: left;
-}
-.tech-table th {
-  background: #EDF2F7;
-  color: var(--gov-navy);
-  font-weight: 700;
-  width: 28%;
-}
-.step-list {
+.simple-list {
   padding-left: 20px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
-.step-list li {
+.simple-list li {
   margin-bottom: 10px;
+  font-size: 0.98rem;
 }
-/* Footer */
 .gov-footer {
   background-color: var(--gov-navy-dark);
   color: #E2E8F0;
-  padding: 28px 0 20px;
+  padding: 26px 0 20px;
   border-top: 4px solid var(--gov-saffron);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
-.footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.15);
-  padding-bottom: 18px;
-  margin-bottom: 14px;
+.disclaimer-box {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-left: 4px solid #FF9933;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  color: #FFFFFF;
+  font-size: 0.9rem;
 }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  color: #A0AEC0;
-  font-size: 0.8rem;
+  color: #CBD5E0;
+  font-size: 0.84rem;
 }
 @media (max-width: 640px) {
-  .portal-titles h1 { font-size: 1.2rem; }
+  .portal-titles h1 { font-size: 1.25rem; }
   .gov-card { padding: 16px; }
   .btn-gov, .btn-gov-secondary, .btn-gov-accent { width: 100%; text-align: center; }
 }
 </style>
 </head>
 <body>
+  <div id="globalOnScreenToast" class="onscreen-toast" role="status" aria-live="polite">
+    <span id="globalToastMessage"></span>
+    <button type="button" class="toast-close" onclick="hideOnScreenToast()">OK</button>
+  </div>
+
   <div class="gov-top-strip">
     <div class="container top-strip-inner">
       <div class="gov-identity-tag">
         <span class="tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-i18n="govBanner">BHARAT KAVACH INITIATIVE | CLIENT-SIDE CYBER SECURITY PORTAL</span>
+        <span data-i18n="govBanner">BHARAT KAVACH | FREE CITIZEN DIGITAL SAFETY PORTAL BY OFBUZZ TECHNOLOGY</span>
       </div>
       <div class="accessibility-controls">
         <a href="#main-workspace" class="acc-btn" style="text-decoration:none;" data-i18n="skipMain">Skip to Main Content</a>
-        <button type="button" class="acc-btn" onclick="adjustFontSize(-1)" aria-label="Decrease Font Size">A-</button>
-        <button type="button" class="acc-btn" onclick="adjustFontSize(0)" aria-label="Reset Font Size">A</button>
-        <button type="button" class="acc-btn" onclick="adjustFontSize(1)" aria-label="Increase Font Size">A+</button>
-        <label for="langSwitcher" class="sr-only" style="position:absolute;left:-9999px;">Select Language</label>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(-1)" aria-label="Smaller Text">A-</button>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(0)" aria-label="Normal Text">A</button>
+        <button type="button" class="acc-btn" onclick="adjustFontSize(1)" aria-label="Larger Text">A+</button>
+        <label for="langSwitcher" style="position:absolute;left:-9999px;">Select Language</label>
         <select id="langSwitcher" class="lang-select" onchange="applyLanguage(this.value)">
           
 <option value="en" selected>English (Default)</option>
 <option value="hi">Hindi (हिन्दी)</option>
+<option value="mr">Marathi (मराठी)</option>
+<option value="gu">Gujarati (ગુજરાતી)</option>
 <option value="bn">Bengali (বাংলা)</option>
 <option value="ta">Tamil (தமிழ்)</option>
 <option value="te">Telugu (తెలుగు)</option>
-<option value="mr">Marathi (मराठी)</option>
-<option value="gu">Gujarati (ગુજરાતી)</option>
 <option value="kn">Kannada (ಕನ್ನಡ)</option>
 <option value="ml">Malayalam (മലയാളം)</option>
 <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
-<option value="or">Odia (ଓଡ଼ିଆ)</option>
-<option value="as">Assamese (অসমীয়া)</option>
-<option value="ur">Urdu (اردو)</option>
-<option value="es">Spanish (Español)</option>
-<option value="fr">French (Français)</option>
-<option value="ar">Arabic (العربية)</option>
 
         </select>
       </div>
@@ -424,27 +514,38 @@ audio { background: #F1F5F9; width: 100%; }
     <div class="container header-inner">
       <div class="brand-block">
         <div class="emblem-box">
-<svg width="44" height="52" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="National Digital Shield Emblem">
-  <path d="M32 4L8 14V34C8 50.5 18.2 65.4 32 72C45.8 65.4 56 50.5 56 34V14L32 4Z" fill="#0B2545" stroke="#D96B00" stroke-width="3"/>
-  <circle cx="32" cy="35" r="13" stroke="#FFFFFF" stroke-width="2"/>
-  <circle cx="32" cy="35" r="3" fill="#D96B00"/>
-  <line x1="32" y1="22" x2="32" y2="48" stroke="#FFFFFF" stroke-width="1.5"/>
-  <line x1="19" y1="35" x2="45" y2="35" stroke="#FFFFFF" stroke-width="1.5"/>
-  <line x1="22.8" y1="25.8" x2="41.2" y2="44.2" stroke="#FFFFFF" stroke-width="1.5"/>
-  <line x1="41.2" y1="25.8" x2="22.8" y2="44.2" stroke="#FFFFFF" stroke-width="1.5"/>
-  <rect x="20" y="54" width="24" height="3" fill="#FF9933"/>
-  <rect x="20" y="57" width="24" height="3" fill="#FFFFFF"/>
-  <rect x="20" y="60" width="24" height="3" fill="#138808"/>
+<svg width="54" height="62" viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Satyamev Jayate Emblem">
+  <path d="M36 22C36 15 42 10 50 10C58 10 64 15 64 22V34H36V22Z" fill="#0B2545"/>
+  <path d="M22 28C22 21 27 17 33 17H36V36H22V28Z" fill="#134074"/>
+  <path d="M64 17H67C73 17 78 21 78 28V36H64V17Z" fill="#134074"/>
+  <circle cx="45" cy="20" r="2" fill="#FFFFFF"/>
+  <circle cx="55" cy="20" r="2" fill="#FFFFFF"/>
+  <path d="M44 27H56" stroke="#D96B00" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="20" y="38" width="60" height="6" rx="2" fill="#0B2545"/>
+  <rect x="16" y="46" width="68" height="22" rx="3" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>
+  <circle cx="50" cy="57" r="8.5" stroke="#0B2545" stroke-width="2"/>
+  <circle cx="50" cy="57" r="2" fill="#D96B00"/>
+  <line x1="50" y1="48.5" x2="50" y2="65.5" stroke="#0B2545" stroke-width="1.2"/>
+  <line x1="41.5" y1="57" x2="58.5" y2="57" stroke="#0B2545" stroke-width="1.2"/>
+  <line x1="44" y1="51" x2="56" y2="63" stroke="#0B2545" stroke-width="1.2"/>
+  <line x1="56" y1="51" x2="44" y2="63" stroke="#0B2545" stroke-width="1.2"/>
+  <circle cx="28" cy="57" r="4" fill="#D96B00"/>
+  <circle cx="72" cy="57" r="4" fill="#138808"/>
+  <path d="M22 70H78L84 78H16L22 70Z" fill="#0B2545"/>
+  <rect x="22" y="81" width="56" height="3.5" fill="#FF9933"/>
+  <rect x="22" y="84.5" width="56" height="3.5" fill="#FFFFFF"/>
+  <rect x="22" y="88" width="56" height="3.5" fill="#138808"/>
 </svg>
+<div class="satyamev-text" data-i18n="satyamevMotto">SATYAMEV JAYATE</div>
 </div>
         <div class="portal-titles">
-          <h1>Lekh-Kavach</h1>
-          <div class="subtitle">Anti-AI-Scraping & Anti-Plagiarism Text Cloaker</div>
+          <h1 data-i18n="pageTitle">Lekh-Kavach</h1>
+          <div class="subtitle" data-i18n="pageSubtitle">Protect Your Written Messages & Find Out Who Leaked Them</div>
         </div>
       </div>
       <div class="portal-badge">
-        <div>MODULE ID: BK-MOD-04</div>
-        <div style="font-weight:400;font-size:0.75rem;margin-top:2px;" data-i18n="privacyTag">100% Local Browser Execution | Zero Server Upload</div>
+        <div data-i18n="privacyBadge1">100% PRIVATE ON YOUR DEVICE</div>
+        <div style="font-weight:400;font-size:0.78rem;margin-top:2px;" data-i18n="privacyBadge2">No Files Sent Anywhere | Free Forever</div>
       </div>
     </div>
   </header>
@@ -452,88 +553,81 @@ audio { background: #F1F5F9; width: 100%; }
   <nav class="gov-nav" aria-label="Primary Navigation">
     <div class="container">
       <div class="nav-list">
-        <a href="index.html" data-i18n="homeNav">Portal Home</a>
-        <a href="#main-workspace" data-i18n="toolNav">Tool Workspace</a>
-        <a href="#tech-description" data-i18n="descNav">Technical Description</a>
-        <a href="#user-tutorial" data-i18n="tutNav">Step-by-Step Tutorial</a>
+        <a href="index.html" data-i18n="homeNav">Home</a>
+        <a href="#main-workspace" data-i18n="toolNav">Use Tool</a>
+        <a href="#tech-description" data-i18n="descNav">What It Does</a>
+        <a href="#user-tutorial" data-i18n="tutNav">How To Use</a>
       </div>
     </div>
   </nav>
 
   <div class="gov-notice-bar">
     <div class="container notice-flex">
-      <span class="notice-label" data-i18n="noticeLabel">ADVISORY</span>
-      <span data-i18n="noticeText">All cryptographic, acoustic, and optical computations execute locally inside your device browser. No personal files or biometric data leave your device.</span>
+      <span class="notice-label" data-i18n="noticeLabel">FIRST IN INDIA</span>
+      <span data-i18n="noticeText">India's first dedicated initiative by Ofbuzz Technology to stop AI misuse and online fraud — built 100% free for the citizens of India.</span>
     </div>
   </div>
 
   <main id="main-workspace" class="container main-content">
     <div class="breadcrumb">
-      <a href="index.html">Bharat Kavach Suite</a> &rsaquo; <span>Lekh-Kavach</span>
+      <a href="index.html" data-i18n="suiteCrumb">Bharat Kavach Home</a> &rsaquo; <span data-i18n="pageTitle">Lekh-Kavach</span>
     </div>
 
     
 <section class="gov-card">
   <div class="gov-card-header">
-    <h2>Anti-AI-Scraping &amp; Leak-Tracing Text Cloaker</h2>
-    <span class="status-pill">Unicode Steganography Active</span>
+    <h2 data-i18n="toolBoxTitle">Lock &amp; Track Your Written Text</h2>
+    <span class="status-pill" data-i18n="readyPill">Ready to Use</span>
   </div>
   <div class="grid-2">
     <div class="form-group">
-      <label class="form-label" for="lekhInput">1. Enter Original Article, Proposal, or Confidential Text</label>
-      <textarea id="lekhInput" class="form-control" rows="6" placeholder="Paste your original text content here..."></textarea>
+      <label class="form-label" for="lekhInput" data-i18n="step1Label">1. Paste Your Article, Note, or Message</label>
+      <textarea id="lekhInput" class="form-control" rows="5" data-i18n-placeholder="phInput" placeholder="Type or paste your text here..."></textarea>
     </div>
     <div>
       <div class="form-group">
-        <label class="form-label" for="lekhRecipient">2. Recipient / Leak-Trace Tag (Hidden Inside Text)</label>
-        <input type="text" id="lekhRecipient" class="form-control" placeholder="e.g., Client-A or Public-Blog-2026">
+        <label class="form-label" for="lekhRecipient" data-i18n="step2Label">2. Secret Name Tag (Who Are You Sending This To?)</label>
+        <input type="text" id="lekhRecipient" class="form-control" data-i18n-placeholder="phTag" placeholder="e.g., Rahul or Office-Group">
       </div>
       <div class="form-group">
-        <label class="form-label" for="lekhVerifyInput">3. Leak Forensic Decoder (Paste Suspected Leaked Text)</label>
-        <textarea id="lekhVerifyInput" class="form-control" rows="2" placeholder="Paste copied text here to extract hidden recipient tag..."></textarea>
+        <label class="form-label" for="lekhVerifyInput" data-i18n="step3Label">3. Check Copied Text (Find Out Who Leaked It)</label>
+        <textarea id="lekhVerifyInput" class="form-control" rows="2" data-i18n-placeholder="phVerify" placeholder="Paste leaked text here to see the hidden name..."></textarea>
       </div>
     </div>
   </div>
   <div class="btn-row">
-    <button type="button" class="btn-gov" onclick="encodeLekhKavach()">Generate Cloaked Text</button>
-    <button type="button" class="btn-gov-accent" onclick="copyLekhOutput()">Copy Protected Text</button>
-    <button type="button" class="btn-gov-secondary" onclick="decodeLekhKavach()">Inspect Text for Hidden Tag</button>
+    <button type="button" class="btn-gov" onclick="encodeLekhKavach()" data-i18n="btnProtect">Lock My Text</button>
+    <button type="button" class="btn-gov-accent" onclick="copyLekhOutput()" data-i18n="btnCopy">Copy Protected Text</button>
+    <button type="button" class="btn-gov-secondary" onclick="decodeLekhKavach()" data-i18n="btnCheck">Check Who Leaked Text</button>
   </div>
   <div id="lekhAlert" class="alert-banner"></div>
   <div id="lekhOutputBox" class="output-box" style="display:none;">
-    <strong>Protected Output Text (Visually Identical, Cryptographically Watermarked):</strong>
-    <textarea id="lekhOutput" class="form-control" rows="5" readonly style="margin-top:8px;"></textarea>
+    <strong data-i18n="outLabel">Protected Text (Looks Normal, Contains Your Hidden Tag):</strong>
+    <textarea id="lekhOutput" class="form-control" rows="4" readonly style="margin-top:8px;"></textarea>
   </div>
 </section>
 
 
     <section id="tech-description" class="gov-card">
       <div class="gov-card-header">
-        <h2 data-i18n="descHeading">Technical Description &amp; Architecture</h2>
-        <span class="status-pill">Specification</span>
+        <h2 data-i18n="descHeading">What Does This Tool Do?</h2>
+        <span class="status-pill" data-i18n="infoPill">Overview</span>
       </div>
       
-<p><strong>Lekh-Kavach</strong> embeds invisible Unicode zero-width binary signatures and tokenizer boundary traps inside plain text to trace unauthorized document leaks and disrupt automated AI text scrapers.</p>
-<table class="tech-table">
-  <tr><th>Core Mechanism</th><td>Encodes the recipient identifier into binary bits represented by Zero-Width Space (U+200B) and Zero-Width Non-Joiner (U+200C) sequences interleaved across word boundaries.</td></tr>
-  <tr><th>Anti-Scraper Trap</th><td>Fragments sub-word BPE (Byte-Pair Encoding) tokenization used by LLM web crawlers while remaining completely invisible to human readers.</td></tr>
-  <tr><th>Browser Engine</th><td>Pure ES6 String &amp; Unicode Code-Point Steganography with built-in Forensic Extractor.</td></tr>
-  <tr><th>Data Privacy</th><td>Confidential drafts and legal proposals remain strictly inside local browser memory.</td></tr>
-</table>
+<p data-i18n="descPara">Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.</p>
 
     </section>
 
     <section id="user-tutorial" class="gov-card">
       <div class="gov-card-header">
-        <h2 data-i18n="tutHeading">Step-by-Step User Tutorial</h2>
-        <span class="status-pill">User Manual</span>
+        <h2 data-i18n="tutHeading">How To Use (Simple 3-Step Guide)</h2>
+        <span class="status-pill" data-i18n="guidePill">Simple Guide</span>
       </div>
       
-<ol class="step-list">
-  <li><strong>Paste Original Text:</strong> Enter your article, business proposal, or confidential notice into the input box.</li>
-  <li><strong>Assign Trace Tag:</strong> Type a unique recipient label (such as a client name or publication channel) to bind into the text.</li>
-  <li><strong>Generate &amp; Share:</strong> Click <em>Generate Cloaked Text</em> and copy the output. It looks identical to standard text when pasted into emails or websites.</li>
-  <li><strong>Verify Leaks:</strong> If your text is copied or leaked later, paste it into the <em>Leak Forensic Decoder</em> and click <em>Inspect Text for Hidden Tag</em> to identify the exact source.</li>
+<ol class="simple-list">
+  <li data-i18n="tut1">Paste your message or article and type the person's name in the Secret Name Tag box.</li>
+  <li data-i18n="tut2">Click "Lock My Text" and then click "Copy Protected Text" to send it.</li>
+  <li data-i18n="tut3">If your text gets leaked later, paste it in box 3 and click "Check Who Leaked Text".</li>
 </ol>
 
     </section>
@@ -541,160 +635,78 @@ audio { background: #F1F5F9; width: 100%; }
 
   <footer class="gov-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <strong style="color:#FFFFFF;font-size:0.95rem;">BHARAT KAVACH — CITIZEN CYBER-DEFENSE SUITE</strong>
-          <p style="margin-top:6px;max-width:620px;" data-i18n="footerLeft">Bharat Kavach Open Citizen Cyber-Defense Suite. Designed for public digital resilience.</p>
-        </div>
-        <div>
-          <div><strong>Deployment:</strong> Static GitHub Pages Ready</div>
-          <div><strong>Compliance:</strong> Zero-Database / Privacy-by-Design</div>
-        </div>
+      <div class="disclaimer-box" data-i18n="disclaimerText">
+        Important Note: This platform is an independent public-interest initiative by Ofbuzz Technology, created free of cost for the people of India. It is not officially approved by or affiliated with the Government of India.
       </div>
       <div class="footer-bottom">
-        <span data-i18n="footerRight">Architecture: Static HTML5 / CSS3 / Vanilla ES6 | Database: None Required</span>
-        <span>Last Updated: December 2026</span>
+        <span data-i18n="footerCopy">Ofbuzz Technology Public Cyber-Safety Initiative | Free for Every Citizen of India</span>
+        <span data-i18n="footerPrivacy">Your photos, voice, and documents never leave your phone or computer.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    
-const I18N_COMMON = {
-  en: {
-    govBanner: "BHARAT KAVACH INITIATIVE | CLIENT-SIDE CYBER SECURITY PORTAL",
-    skipMain: "Skip to Main Content",
-    homeNav: "Portal Home",
-    toolNav: "Tool Workspace",
-    descNav: "Technical Description",
-    tutNav: "Step-by-Step Tutorial",
-    privacyTag: "100% Local Browser Execution | Zero Server Upload",
-    noticeLabel: "ADVISORY",
-    noticeText: "All cryptographic, acoustic, and optical computations execute locally inside your device browser. No personal files or biometric data leave your device.",
-    descHeading: "Technical Description & Architecture",
-    tutHeading: "Step-by-Step User Tutorial",
-    footerLeft: "Bharat Kavach Open Citizen Cyber-Defense Suite. Designed for public digital resilience.",
-    footerRight: "Architecture: Static HTML5 / CSS3 / Vanilla ES6 | Database: None Required"
-  },
-  hi: {
-    govBanner: "भारत कवच पहल | क्लाइंट-साइड साइबर सुरक्षा पोर्टल",
-    skipMain: "मुख्य सामग्री पर जाएं",
-    homeNav: "पोर्टल होम",
-    toolNav: "टूल कार्यक्षेत्र",
-    descNav: "तकनीकी विवरण",
-    tutNav: "चरण-दर-चरण ट्यूटोरियल",
-    privacyTag: "100% लोकल ब्राउज़र निष्पादन | शून्य सर्वर अपलोड",
-    noticeLabel: "सूचना",
-    noticeText: "सभी क्रिप्टोग्राफ़िक और सिग्नल प्रोसेसिंग गणनाएं आपके ब्राउज़र के अंदर ही होती हैं। कोई भी डेटा किसी बाहरी सर्वर पर नहीं भेजा जाता।",
-    descHeading: "तकनीकी विवरण और कार्यप्रणाली",
-    tutHeading: "चरण-दर-चरण उपयोग ट्यूटोरियल",
-    footerLeft: "भारत कवच नागरिक साइबर-रक्षा सुइट। सार्वजनिक डिजिटल सुरक्षा के लिए निर्मित।",
-    footerRight: "आर्किटेक्चर: स्टैटिक HTML5 / CSS3 / JS | डेटाबेस: आवश्यक नहीं"
-  },
-  ta: {
-    govBanner: "பாரத் கவாச் முன்முயற்சி | இணைய பாதுகாப்பு தளம்",
-    skipMain: "முதன்மை உள்ளடக்கத்திற்கு செல்லவும்",
-    homeNav: "முகப்பு",
-    toolNav: "கருவி பணியிடம்",
-    descNav: "தொழில்நுட்ப விளக்கம்",
-    tutNav: "பயன்பாட்டு வழிகாட்டி",
-    privacyTag: "100% உள்ளூர் உலாவி செயலாக்கம் | சேவையக பதிவேற்றம் இல்லை",
-    noticeLabel: "அறிவிப்பு",
-    noticeText: "அனைத்து கணக்கீடுகளும் உங்கள் சாதன உலாவியில் மட்டுமே நடைபெறுகின்றன. எந்த கோப்பும் பதிவேற்றப்படாது.",
-    descHeading: "தொழில்நுட்ப விளக்கம்",
-    tutHeading: "படிப்படியான வழிகாட்டி",
-    footerLeft: "பாரத் கவாச் குடிமக்கள் சைபர் பாதுகாப்பு தொகுப்பு.",
-    footerRight: "கட்டமைப்பு: HTML5 / CSS3 / JS | தரவுத்தளம் தேவையில்லை"
-  },
-  te: {
-    govBanner: "భారత్ కవచ్ చొరవ | సైబర్ భద్రతా పోర్టల్",
-    skipMain: "ప్రధాన విషయానికి వెళ్ళండి",
-    homeNav: "పోర్టల్ హోమ్",
-    toolNav: "టూల్ వర్క్‌స్పేస్",
-    descNav: "సాంకేతిక వివరణ",
-    tutNav: "వినియోగ ట్యుటోరియల్",
-    privacyTag: "100% లోకల్ బ్రౌజర్ ప్రాసెసింగ్ | సర్వర్ అప్‌లోడ్ లేదు",
-    noticeLabel: "సూచన",
-    noticeText: "అన్ని ప్రక్రియలు మీ పరికర బ్రౌజర్‌లోనే జరుగుతాయి. మీ డేటా ఎక్కడికీ పంపబడదు.",
-    descHeading: "సాంకేతిక వివరణ",
-    tutHeading: "దశలవారీ ట్యుటోరియల్",
-    footerLeft: "భారత్ కవచ్ పౌర సైబర్-రక్షణ సూట్.",
-    footerRight: "నిర్మాణం: HTML5 / CSS3 / JS | డేటాబేస్ అవసరం లేదు"
-  },
-  bn: {
-    govBanner: "ভারত কবচ উদ্যোগ | সাইবার নিরাপত্তা পোর্টাল",
-    skipMain: "মূল বিষয়বস্তুতে যান",
-    homeNav: "পোর্টাল হোম",
-    toolNav: "টুল ওয়ার্কস্পেস",
-    descNav: "প্রযুক্তিগত বিবরণ",
-    tutNav: "ব্যবহারের নির্দেশিকা",
-    privacyTag: "১০০% লোকাল ব্রাউজার প্রসেসিং | কোনো সার্ভার আপলোড নেই",
-    noticeLabel: "বিজ্ঞপ্তি",
-    noticeText: "সমস্ত গণনা আপনার ব্রাউজারের ভেতরেই সম্পন্ন হয়। কোনো তথ্য বাইরে পাঠানো হয় না।",
-    descHeading: "প্রযুক্তিগত বিবরণ",
-    tutHeading: "ধাপে ধাপে টিউটোরিয়াল",
-    footerLeft: "ভারত কবচ নাগরিক সাইবার-সুরক্ষা স্যুট।",
-    footerRight: "আর্কিটেকচার: HTML5 / CSS3 / JS | ডাটাবেস নিষ্প্রয়োজন"
-  },
-  mr: {
-    govBanner: "भारत कवच उपक्रम | सायबर सुरक्षा पोर्टल",
-    skipMain: "मुख्य मजकुराकडे जा",
-    homeNav: "पोर्टल मुख्यपृष्ठ",
-    toolNav: "टूल कार्यक्षेत्र",
-    descNav: "तांत्रिक वर्णन",
-    tutNav: "वापर मार्गदर्शक",
-    privacyTag: "100% लोकल ब्राउझर प्रक्रिया | सर्व्हर अपलोड नाही",
-    noticeLabel: "सूचना",
-    noticeText: "सर्व प्रक्रिया तुमच्या ब्राउझरमध्येच पार पडतात. कोणतीही माहिती बाहेर पाठवली जात नाही.",
-    descHeading: "तांत्रिक वर्णन",
-    tutHeading: "टप्प्याटप्प्याने मार्गदर्शक",
-    footerLeft: "भारत कवच नागरिक सायबर-सुरक्षा संच.",
-    footerRight: "रचना: HTML5 / CSS3 / JS | डेटाबेस आवश्यक नाही"
-  },
-  gu: {
-    govBanner: "ભારત કવચ પહેલ | સાયબર સુરક્ષા પોર્ટલ",
-    skipMain: "મુખ્ય સામગ્રી પર જાઓ",
-    homeNav: "પોર્ટલ હોમ",
-    toolNav: "ટૂલ વર્કસ્પેસ",
-    descNav: "તકનીકી વર્ણન",
-    tutNav: "ઉપયોગ માર્ગદર્શિકા",
-    privacyTag: "100% લોકલ બ્રાઉઝર પ્રોસેસિંગ | ઝીરો સર્વર અપલોડ",
-    noticeLabel: "સૂચના",
-    noticeText: "તમામ ગણતરીઓ તમારા બ્રાઉઝરમાં જ થાય છે. કોઈ પણ ડેટા બહાર મોકલવામાં આવતો નથી.",
-    descHeading: "તકનીકી વર્ણન",
-    tutHeading: "સ્ટેપ-બાય-સ્ટેપ ટ્યુટોરીયલ",
-    footerLeft: "ભારત કવચ નાગરિક સાયબર-સુરક્ષા સ્યુટ.",
-    footerRight: "આર્કિટેક્ચર: HTML5 / CSS3 / JS | ડેટાબેઝ જરૂરી નથી"
-  }
-};
+    const TRANSLATIONS = {"en": {"satyamevMotto": "SATYAMEV JAYATE", "govBanner": "BHARAT KAVACH | FREE CITIZEN DIGITAL SAFETY PORTAL BY OFBUZZ TECHNOLOGY", "skipMain": "Skip to Main Content", "homeNav": "Home", "toolNav": "Use Tool", "descNav": "What It Does", "tutNav": "How To Use", "privacyBadge1": "100% PRIVATE ON YOUR DEVICE", "privacyBadge2": "No Files Sent Anywhere | Free Forever", "noticeLabel": "FIRST IN INDIA", "noticeText": "India's first dedicated initiative by Ofbuzz Technology to stop AI misuse and online fraud — built 100% free for the citizens of India.", "descHeading": "What Does This Tool Do?", "tutHeading": "How To Use (Simple 3-Step Guide)", "disclaimerText": "Important Note: This platform is an independent public-interest initiative by Ofbuzz Technology, created free of cost for the people of India. It is not officially approved by or affiliated with the Government of India.", "footerCopy": "Ofbuzz Technology Public Cyber-Safety Initiative | Free for Every Citizen of India", "footerPrivacy": "Your photos, voice, and documents never leave your phone or computer.", "suiteCrumb": "Bharat Kavach Home", "readyPill": "Ready to Use", "guidePill": "Simple Guide", "infoPill": "Overview", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "hi": {"satyamevMotto": "सत्यमेव जयते", "govBanner": "भारत कवच | ऑफबज़ टेक्नोलॉजी द्वारा निःशुल्क नागरिक सुरक्षा पोर्टल", "skipMain": "मुख्य भाग पर जाएं", "homeNav": "होम", "toolNav": "टूल चलाएं", "descNav": "यह क्या करता है", "tutNav": "कैसे उपयोग करें", "privacyBadge1": "आपके फ़ोन पर 100% सुरक्षित", "privacyBadge2": "कोई फ़ाइल बाहर नहीं जाती | हमेशा निःशुल्क", "noticeLabel": "भारत की पहली पहल", "noticeText": "भारत में AI से होने वाले दुरुपयोग और ऑनलाइन धोखाधड़ी को रोकने की पहली कोशिश — ऑफबज़ टेक्नोलॉजी द्वारा भारत के लोगों के लिए निःशुल्क निर्मित।", "descHeading": "यह टूल क्या करता है?", "tutHeading": "कैसे उपयोग करें (आसान 3-चरण गाइड)", "disclaimerText": "महत्वपूर्ण सूचना: यह वेबसाइट भारत सरकार से आधिकारिक रूप से स्वीकृत या जुड़ी हुई नहीं है। इसे ऑफबज़ टेक्नोलॉजी द्वारा भारत के लोगों की सुरक्षा के लिए बिल्कुल निःशुल्क बनाया गया है।", "footerCopy": "ऑफबज़ टेक्नोलॉजी जन-सुरक्षा पहल | भारत के हर नागरिक के लिए निःशुल्क", "footerPrivacy": "आपकी फ़ोटो, आवाज़ और कागज़ात कभी भी आपके फ़ोन या कंप्यूटर से बाहर नहीं जाते।", "suiteCrumb": "भारत कवच होम", "readyPill": "उपयोग के लिए तैयार", "guidePill": "आसान गाइड", "infoPill": "जानकारी", "pageTitle": "लेख-कवच", "pageSubtitle": "अपने लिखे हुए संदेश सुरक्षित रखें और लीक करने वाले को पकड़ें", "toolBoxTitle": "अपने लेख या संदेश को सुरक्षित करें", "step1Label": "1. अपना लेख, नोट या संदेश यहाँ लिखें", "step2Label": "2. गुप्त नाम टैग (आप यह किसे भेज रहे हैं?)", "step3Label": "3. लीक हुआ संदेश जांचें (पता करें किसने कॉपी किया)", "phInput": "अपना संदेश यहाँ लिखें या पेस्ट करें...", "phTag": "जैसे: राहुल या ऑफिस-ग्रुप", "phVerify": "छिपा हुआ नाम देखने के लिए संदेश यहाँ पेस्ट करें...", "btnProtect": "संदेश लॉक करें", "btnCopy": "सुरक्षित संदेश कॉपी करें", "btnCheck": "लीक करने वाले का नाम जांचें", "outLabel": "सुरक्षित संदेश (दिखने में सामान्य, अंदर गुप्त नाम छिपा है):", "descPara": "लेख-कवच आपके संदेश या लेख के अंदर एक अदृश्य नाम छिपा देता है। पढ़ने में यह बिल्कुल सामान्य दिखता है, लेकिन अगर कोई इसे कॉपी करके आगे भेजता है तो आप उसका नाम पकड़ सकते हैं।", "tut1": "अपना संदेश लिखें और बॉक्स 2 में सामने वाले का नाम डालें।", "tut2": "'संदेश लॉक करें' दबाएं और फिर 'सुरक्षित संदेश कॉपी करें' पर क्लिक करें।", "tut3": "संदेश लीक होने पर उसे बॉक्स 3 में डालें और 'लीक करने वाले का नाम जांचें' दबाएं।", "msgEmpty": "कृपया पहले कुछ संदेश लिखें।", "msgEncoded": "आपका संदेश गुप्त नाम टैग के साथ लॉक हो गया है।", "msgCopyFirst": "कॉपी करने से पहले कृपया संदेश लॉक करें।", "msgCopied": "सुरक्षित संदेश कॉपी हो गया है! अब आप इसे भेज सकते हैं।", "msgNoTag": "इस संदेश में कोई गुप्त नाम टैग नहीं मिला।", "msgFound": "पहचान हो गई! इस संदेश के अंदर छिपा नाम है: "}, "mr": {"satyamevMotto": "सत्यमेव जयते", "govBanner": "भारत कवच | ऑफबझ टेक्नॉलॉजीचा मोफत नागरिक सुरक्षा पोर्टल", "skipMain": "मुख्य भागाकडे जा", "homeNav": "मुख्यपृष्ठ", "toolNav": "टूल वापरा", "descNav": "हे काय करते", "tutNav": "कसे वापरावे", "privacyBadge1": "तुमच्या फोनवर 100% सुरक्षित", "privacyBadge2": "कोणतीही फाइल बाहेर जात नाही | कायम मोफत", "noticeLabel": "भारतातील पहिला उपक्रम", "noticeText": "भारतातील AI गैरवापर आणि ऑनलाइन फसवणूक रोखण्याचा पहिला प्रयत्न — ऑफबझ टेक्नॉलॉजीने भारतातील लोकांसाठी मोफत तयार केले आहे.", "descHeading": "हे टूल काय करते?", "tutHeading": "कसे वापरावे (सोपी 3-पायरी मार्गदर्शिका)", "disclaimerText": "महत्त्वाची नोंद: ही वेबसाइट भारत सरकारकडून अधिकृतपणे मंजूर नाही. ऑफबझ टेक्नॉलॉजीने भारतातील लोकांसाठी हे मोफत तयार केले आहे.", "footerCopy": "ऑफबझ टेक्नॉलॉजी नागरिक सुरक्षा उपक्रम | भारतातील सर्व नागरिकांसाठी मोफत", "footerPrivacy": "तुमचे फोटो, आवाज आणि कागदपत्रे तुमच्या फोनबाहेर जात नाहीत.", "suiteCrumb": "भारत कवच मुख्यपृष्ठ", "readyPill": "वापरण्यास तयार", "guidePill": "सोपी मार्गदर्शिका", "infoPill": "माहिती", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "gu": {"satyamevMotto": "સત્યમેવ જયતે", "govBanner": "ભારત કવચ | ઓફબઝ ટેકનોલોજી દ્વારા મફત નાગરિક સુરક્ષા પોર્ટલ", "skipMain": "મુખ્ય ભાગ પર જાઓ", "homeNav": "હોમ", "toolNav": "ટૂલ વાપરો", "descNav": "આ શું કરે છે", "tutNav": "કેવી રીતે વાપરવું", "privacyBadge1": "તમારા ફોન પર 100% સુરક્ષિત", "privacyBadge2": "કોઈ ફાઇલ બહાર જતી નથી | હંમેશા મફત", "noticeLabel": "ભારતની પ્રથમ પહેલ", "noticeText": "ભારતમાં AI ના દુરુપયોગ અને ઓનલાઈન છેતરપિંડી રોકવાનો પ્રથમ પ્રયાસ — ઓફબઝ ટેકનોલોજી દ્વારા ભારતના લોકો માટે મફત બનાવવામાં આવ્યું છે.", "descHeading": "આ ટૂલ શું કરે છે?", "tutHeading": "કેવી રીતે વાપરવું (સરળ 3-પગલાં માર્ગદર્શિકા)", "disclaimerText": "મહત્વપૂર્ણ નોંધ: આ વેબસાઇટ ભારત સરકાર દ્વારા સત્તાવાર રીતે મંજૂર નથી. તે ઓફબઝ ટેકનોલોજી દ્વારા ભારતના લોકો માટે મફતમાં બનાવવામાં આવી છે.", "footerCopy": "ઓફબઝ ટેકનોલોજી જન-સુરક્ષા પહેલ | ભારતના તમામ નાગરિકો માટે મફત", "footerPrivacy": "તમારા ફોટા, અવાજ અને દસ્તાવેજો તમારા ફોનની બહાર જતા નથી.", "suiteCrumb": "ભારત કવચ હોમ", "readyPill": "વાપરવા માટે તૈયાર", "guidePill": "સરળ માર્ગદર્શિકા", "infoPill": "માહિતી", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "bn": {"satyamevMotto": "সত্যমেব জয়তে", "govBanner": "ভারত কবচ | অফবাজ টেকনোলজির বিনামূল্যে নাগরিক সুরক্ষা পোর্টাল", "skipMain": "মূল অংশে যান", "homeNav": "হোম", "toolNav": "টুল ব্যবহার করুন", "descNav": "এটি কী করে", "tutNav": "কীভাবে ব্যবহার করবেন", "privacyBadge1": "আপনার ফোনে ১০০% নিরাপদ", "privacyBadge2": "কোনো ফাইল বাইরে যায় না | চিরকাল বিনামূল্যে", "noticeLabel": "ভারতের প্রথম উদ্যোগ", "noticeText": "ভারতে AI-এর অপব্যবহার এবং অনলাইন প্রতারণা রোধ করার প্রথম প্রচেষ্টা — অফবাজ টেকনোলজি ভারতের মানুষের জন্য বিনামূল্যে তৈরি করেছে।", "descHeading": "এই টুলটি কী করে?", "tutHeading": "কীভাবে ব্যবহার করবেন (সহজ ৩-ধাপ নির্দেশিকা)", "disclaimerText": "গুরুত্বপূর্ণ দ্রষ্টব্য: এই ওয়েবসাইটটি ভারত সরকার কর্তৃক আনুষ্ঠানিকভাবে অনুমোদিত নয়। এটি অফবাজ টেকনোলজি ভারতের মানুষের জন্য বিনামূল্যে তৈরি করেছে।", "footerCopy": "অফবাজ টেকনোলজি নাগরিক সুরক্ষা উদ্যোগ | ভারতের সকল নাগরিকের জন্য বিনামূল্যে", "footerPrivacy": "আপনার ছবি, কণ্ঠস্বর এবং নথিপত্র কখনোই আপনার ফোন থেকে বাইরে যায় না।", "suiteCrumb": "ভারত কবচ হোম", "readyPill": "ব্যবহারের জন্য প্রস্তুত", "guidePill": "সহজ নির্দেশিকা", "infoPill": "তথ্য", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "ta": {"satyamevMotto": "வாய்மையே வெல்லும்", "govBanner": "பாரத் கவாச் | ஆஃப்பஸ் டெக்னாலஜியின் இலவச குடிமக்கள் பாதுகாப்பு தளம்", "skipMain": "முதன்மை பகுதிக்கு செல்லவும்", "homeNav": "முகப்பு", "toolNav": "கருவியைப் பயன்படுத்து", "descNav": "இது என்ன செய்கிறது", "tutNav": "எப்படி பயன்படுத்துவது", "privacyBadge1": "உங்கள் தொலைபேசியில் 100% பாதுகாப்பானது", "privacyBadge2": "எந்த கோப்பும் வெளியே செல்லாது | எப்போதும் இலவசம்", "noticeLabel": "இந்தியாவின் முதல் முயற்சி", "noticeText": "இந்தியாவில் AI தவறான பயன்பாடு மற்றும் ஆன்லைன் மோசடியைத் தடுக்கும் முதல் முயற்சி — ஆஃப்பஸ் டெக்னாலஜியால் இந்திய மக்களுக்காக இலவசமாக உருவாக்கப்பட்டது.", "descHeading": "இந்த கருவி என்ன செய்கிறது?", "tutHeading": "எப்படி பயன்படுத்துவது (எளிய 3-படி வழிகாட்டி)", "disclaimerText": "முக்கிய குறிப்பு: இந்த தளம் இந்திய அரசாங்கத்தால் அதிகாரப்பூர்வமாக அங்கீகரிக்கப்படவில்லை. இது இந்திய மக்களுக்காக ஆஃப்பஸ் டெக்னாலஜியால் இலவசமாக உருவாக்கப்பட்டது.", "footerCopy": "ஆஃப்பஸ் டெக்னாலஜி மக்கள் பாதுகாப்பு முயற்சி | அனைத்து இந்திய குடிமக்களுக்கும் இலவசம்", "footerPrivacy": "உங்கள் புகைப்படங்கள், குரல் மற்றும் ஆவணங்கள் உங்கள் தொலைபேசியை விட்டு வெளியேறாது.", "suiteCrumb": "பாரத் கவாச் முகப்பு", "readyPill": "பயன்படுத்த தயாராக உள்ளது", "guidePill": "எளிய வழிகாட்டி", "infoPill": "விவரம்", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "te": {"satyamevMotto": "సత్యమేవ జయతే", "govBanner": "భారత్ కవచ్ | ఆఫ్‌బజ్ టెక్నాలజీ ఉచిత పౌర భద్రతా పోర్టల్", "skipMain": "ప్రధాన భాగానికి వెళ్ళండి", "homeNav": "హోమ్", "toolNav": "టూల్ ఉపయోగించండి", "descNav": "ఇది ఏమి చేస్తుంది", "tutNav": "ఎలా ఉపయోగించాలి", "privacyBadge1": "మీ ఫోన్‌లో 100% సురక్షితం", "privacyBadge2": "ఏ ఫైల్ బయటకు వెళ్ళదు | ఎల్లప్పుడూ ఉచితం", "noticeLabel": "భారతదేశంలో మొదటి ప్రయత్నం", "noticeText": "భారతదేశంలో AI దుర్వినియోగం మరియు ఆన్‌లైన్ మోసాలను అరికట్టే మొదటి ప్రయత్నం — ఆఫ్‌బజ్ టెక్నాలజీ భారత ప్రజల కోసం ఉచితంగా రూపొందించింది.", "descHeading": "ఈ టూల్ ఏమి చేస్తుంది?", "tutHeading": "ఎలా ఉపయోగించాలి (సులభమైన 3-దశల గైడ్)", "disclaimerText": "ముఖ్య గమనిక: ఈ వెబ్‌సైట్ భారత ప్రభుత్వంచే అధికారికంగా ఆమోదించబడలేదు. ఇది భారత ప్రజల కోసం ఆఫ్‌బజ్ టెక్నాలజీ ద్వారా ఉచితంగా నిర్మించబడింది.", "footerCopy": "ఆఫ్‌బజ్ టెక్నాలజీ ప్రజా భద్రతా చొరవ | భారత పౌరులందరికీ ఉచితం", "footerPrivacy": "మీ ఫోటోలు, వాయిస్ మరియు పత్రాలు మీ ఫోన్ నుండి బయటకు వెళ్ళవు.", "suiteCrumb": "భారత్ కవచ్ హోమ్", "readyPill": "ఉపయోగించడానికి సిద్ధంగా ఉంది", "guidePill": "సులభమైన గైడ్", "infoPill": "సమాచారం", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "kn": {"satyamevMotto": "ಸತ್ಯಮೇವ ಜಯತೆ", "govBanner": "ಭಾರತ್ ಕವಚ್ | ಆಫ್‌ಬಜ್ ಟೆಕ್ನಾಲಜಿಯ ಉಚಿತ ನಾಗರಿಕ ಸುರಕ್ಷತಾ ಪೋರ್ಟಲ್", "skipMain": "ಮುಖ್ಯ ಭಾಗಕ್ಕೆ ಹೋಗಿ", "homeNav": "ಮುಖಪುಟ", "toolNav": "ಟೂಲ್ ಬಳಸಿ", "descNav": "ಇದು ಏನು ಮಾಡುತ್ತದೆ", "tutNav": "ಬಳಸುವುದು ಹೇಗೆ", "privacyBadge1": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ 100% ಸುರಕ್ಷಿತ", "privacyBadge2": "ಯಾವುದೇ ಫೈಲ್ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ | ಯಾವಾಗಲೂ ಉಚಿತ", "noticeLabel": "ಭಾರತದ ಮೊದಲ ಪ್ರಯತ್ನ", "noticeText": "ಭಾರತದಲ್ಲಿ AI ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್ ವಂಚನೆಯನ್ನು ತಡೆಯುವ ಮೊದಲ ಪ್ರಯತ್ನ — ಆಫ್‌ಬಜ್ ಟೆಕ್ನಾಲಜಿಯಿಂದ ಭಾರತದ ಜನರಿಗಾಗಿ ಉಚಿತವಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ.", "descHeading": "ಈ ಟೂಲ್ ಏನು ಮಾಡುತ್ತದೆ?", "tutHeading": "ಬಳಸುವುದು ಹೇಗೆ (ಸರಳ 3-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ)", "disclaimerText": "ಪ್ರಮುಖ ಸೂಚನೆ: ಈ ವೆಬ್‌ಸೈಟ್ ಭಾರತ ಸರ್ಕಾರದಿಂದ ಅಧಿಕೃತವಾಗಿ ಅನುಮೋದಿಸಲ್ಪಟ್ಟಿಲ್ಲ. ಇದನ್ನು ಭಾರತದ ಜನರಿಗಾಗಿ ಆಫ್‌ಬಜ್ ಟೆಕ್ನಾಲಜಿ ಉಚಿತವಾಗಿ ನಿರ್ಮಿಸಿದೆ.", "footerCopy": "ಆಫ್‌ಬಜ್ ಟೆಕ್ನಾಲಜಿ ಸಾರ್ವಜನಿಕ ಸುರಕ್ಷತಾ ಉಪಕ್ರಮ | ಎಲ್ಲಾ ಭಾರತೀಯ ನಾಗರಿಕರಿಗೆ ಉಚಿತ", "footerPrivacy": "ನಿಮ್ಮ ಫೋಟೋಗಳು, ಧ್ವನಿ ಮತ್ತು ದಾಖಲೆಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.", "suiteCrumb": "ಭಾರತ್ ಕವಚ್ ಮುಖಪುಟ", "readyPill": "ಬಳಸಲು ಸಿದ್ಧವಾಗಿದೆ", "guidePill": "ಸರಳ ಮಾರ್ಗದರ್ಶಿ", "infoPill": "ಮಾಹಿತಿ", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "ml": {"satyamevMotto": "സത്യമേവ ജയതേ", "govBanner": "ഭാരത് കവച് | ഓഫ്ബസ് ടെക്നോളജിയുടെ സൗജന്യ പൗര സുരക്ഷാ പോർട്ടൽ", "skipMain": "പ്രധാന ഭാഗത്തേക്ക് പോകുക", "homeNav": "ഹോം", "toolNav": "ടൂൾ ഉപയോഗിക്കുക", "descNav": "ഇത് എന്ത് ചെയ്യുന്നു", "tutNav": "എങ്ങനെ ഉപയോഗിക്കാം", "privacyBadge1": "നിങ്ങളുടെ ഫോണിൽ 100% സുരക്ഷിതം", "privacyBadge2": "ഫയലുകൾ പുറത്തേക്ക് പോകുന്നില്ല | എന്നും സൗജന്യം", "noticeLabel": "ഇന്ത്യയിലെ ആദ്യ ശ്രമം", "noticeText": "ഇന്ത്യയിലെ AI ദുരുപയോഗവും ഓൺലൈൻ തട്ടിപ്പുകളും തടയാനുള്ള ആദ്യ ശ്രമം — ഓഫ്ബസ് ടെക്നോളജി ഇന്ത്യയിലെ ജനങ്ങൾക്കായി സൗജന്യമായി നിർമ്മിച്ചത്.", "descHeading": "ഈ ടൂൾ എന്ത് ചെയ്യുന്നു?", "tutHeading": "എങ്ങനെ ഉപയോഗിക്കാം (ലളിതമായ 3-ഘട്ട ഗൈഡ്)", "disclaimerText": "പ്രധാന കുറിപ്പ്: ഈ വെബ്സൈറ്റ് ഇന്ത്യാ ഗവൺമെന്റ് ഔദ്യോഗികമായി അംഗീകരിച്ചതല്ല. ഇന്ത്യയിലെ ജനങ്ങൾക്കായി ഓഫ്ബസ് ടെക്നോളജി സൗജന്യമായി നിർമ്മിച്ചതാണിത്.", "footerCopy": "ഓഫ്ബസ് ടെക്നോളജി പൊതുജന സുരക്ഷാ സംരംഭം | എല്ലാ ഇന്ത്യൻ പൗരന്മാർക്കും സൗജന്യം", "footerPrivacy": "നിങ്ങളുടെ ഫോട്ടോകളും ശബ്ദവും രേഖകളും നിങ്ങളുടെ ഫോണിന് പുറത്തേക്ക് പോകുന്നില്ല.", "suiteCrumb": "ഭാരത് കവച് ഹോം", "readyPill": "ഉപയോഗിക്കാൻ തയ്യാറാണ്", "guidePill": "ലളിതമായ ഗൈഡ്", "infoPill": "വിവരങ്ങൾ", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}, "pa": {"satyamevMotto": "ਸੱਤਿਆਮੇਵ ਜਯਤੇ", "govBanner": "ਭਾਰਤ ਕਵਚ | ਆਫਬਜ਼ ਟੈਕਨਾਲੋਜੀ ਵੱਲੋਂ ਮੁਫ਼ਤ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਪੋਰਟਲ", "skipMain": "ਮੁੱਖ ਹਿੱਸੇ ਤੇ ਜਾਓ", "homeNav": "ਹੋਮ", "toolNav": "ਟੂਲ ਵਰਤੋ", "descNav": "ਇਹ ਕੀ ਕਰਦਾ ਹੈ", "tutNav": "ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ", "privacyBadge1": "ਤੁਹਾਡੇ ਫ਼ੋਨ ਤੇ 100% ਸੁਰੱਖਿਅਤ", "privacyBadge2": "ਕੋਈ ਫਾਈਲ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀ | ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ", "noticeLabel": "ਭਾਰਤ ਦੀ ਪਹਿਲੀ ਕੋਸ਼ਿਸ਼", "noticeText": "ਭਾਰਤ ਵਿੱਚ AI ਦੀ ਦੁਰਵਰਤੋਂ ਅਤੇ ਆਨਲਾਈਨ ਧੋਖਾਧੜੀ ਨੂੰ ਰੋਕਣ ਦੀ ਪਹਿਲੀ ਕੋਸ਼ਿਸ਼ — ਆਫਬਜ਼ ਟੈਕਨਾਲੋਜੀ ਵੱਲੋਂ ਭਾਰਤ ਦੇ ਲੋਕਾਂ ਲਈ ਮੁਫ਼ਤ ਬਣਾਈ ਗਈ ਹੈ।", "descHeading": "ਇਹ ਟੂਲ ਕੀ ਕਰਦਾ ਹੈ?", "tutHeading": "ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ (ਸੌਖੀ 3-ਕਦਮ ਗਾਈਡ)", "disclaimerText": "ਜ਼ਰੂਰੀ ਨੋਟ: ਇਹ ਵੈੱਬਸਾਈਟ ਭਾਰਤ ਸਰਕਾਰ ਵੱਲੋਂ ਅਧਿਕਾਰਤ ਤੌਰ ਤੇ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੈ। ਇਹ ਆਫਬਜ਼ ਟੈਕਨਾਲੋਜੀ ਵੱਲੋਂ ਭਾਰਤ ਦੇ ਲੋਕਾਂ ਲਈ ਮੁਫ਼ਤ ਬਣਾਈ ਗਈ ਹੈ।", "footerCopy": "ਆਫਬਜ਼ ਟੈਕਨਾਲੋਜੀ ਜਨ-ਸੁਰੱਖਿਆ ਪਹਿਲ | ਭਾਰਤ ਦੇ ਸਾਰੇ ਨਾਗਰਿਕਾਂ ਲਈ ਮੁਫ਼ਤ", "footerPrivacy": "ਤੁਹਾਡੀਆਂ ਫੋਟੋਆਂ, ਆਵਾਜ਼ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ।", "suiteCrumb": "ਭਾਰਤ ਕਵਚ ਹੋਮ", "readyPill": "ਵਰਤਣ ਲਈ ਤਿਆਰ", "guidePill": "ਸੌਖੀ ਗਾਈਡ", "infoPill": "ਜਾਣਕਾਰੀ", "pageTitle": "Lekh-Kavach", "pageSubtitle": "Protect Your Written Messages & Find Out Who Leaked Them", "toolBoxTitle": "Lock & Track Your Written Text", "step1Label": "1. Paste Your Article, Note, or Message", "step2Label": "2. Secret Name Tag (Who Are You Sending This To?)", "step3Label": "3. Check Copied Text (Find Out Who Leaked It)", "phInput": "Type or paste your text here...", "phTag": "e.g., Rahul or Office-Group", "phVerify": "Paste leaked text here to see the hidden name...", "btnProtect": "Lock My Text", "btnCopy": "Copy Protected Text", "btnCheck": "Check Who Leaked Text", "outLabel": "Protected Text (Looks Normal, Contains Your Hidden Tag):", "descPara": "Lekh-Kavach hides an invisible name tag inside your written messages or articles. The text looks completely normal, but if someone copies and leaks your message, you can paste it back here to see who shared it.", "tut1": "Paste your message or article and type the person's name in the Secret Name Tag box.", "tut2": "Click Lock My Text and then click Copy Protected Text to send it.", "tut3": "If your text gets leaked later, paste it in box 3 and click Check Who Leaked Text.", "msgEmpty": "Please enter some text first.", "msgEncoded": "Your text is now locked with the hidden name tag.", "msgCopyFirst": "Please lock your text first before copying.", "msgCopied": "Protected text copied! You can paste and send it now.", "msgNoTag": "No hidden name tag found in this text.", "msgFound": "Match Found! Hidden Name Tag inside this text is: "}};
+    let currentLang = 'en';
 
-let currentFontSize = 16;
-function adjustFontSize(delta) {
-  if (delta === 0) currentFontSize = 16;
-  else currentFontSize = Math.min(20, Math.max(13, currentFontSize + delta));
-  document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
-}
+    function t(key) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS['en'];
+      return dict[key] || TRANSLATIONS['en'][key] || key;
+    }
 
-function applyLanguage(lang) {
-  const dict = I18N_COMMON[lang] || I18N_COMMON['en'];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
-  });
-  if (typeof applyToolLanguage === 'function') {
-    applyToolLanguage(lang);
-  }
-  document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
-}
+    let toastTimer = null;
+    function showOnScreenNotice(inlineBoxId, type, message) {
+      if (inlineBoxId) {
+        const box = document.getElementById(inlineBoxId);
+        if (box) {
+          box.className = 'alert-banner alert-' + type;
+          box.textContent = message;
+        }
+      }
+      const toast = document.getElementById('globalOnScreenToast');
+      const toastMsg = document.getElementById('globalToastMessage');
+      if (toast && toastMsg) {
+        toastMsg.textContent = message;
+        toast.className = 'onscreen-toast show ' + type;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 6000);
+      }
+    }
+
+    function hideOnScreenToast() {
+      const toast = document.getElementById('globalOnScreenToast');
+      if (toast) toast.classList.remove('show');
+    }
+
+    let currentFontSize = 16;
+    function adjustFontSize(delta) {
+      if (delta === 0) currentFontSize = 16;
+      else currentFontSize = Math.min(20, Math.max(13, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const val = t(key);
+        if (val) el.setAttribute('placeholder', val);
+      });
+    }
 
     
 function encodeLekhKavach() {
   const text = document.getElementById('lekhInput').value;
   const tag = document.getElementById('lekhRecipient').value.trim() || 'PROTECTED';
-  const alertBox = document.getElementById('lekhAlert');
   if (!text.trim()) {
-    alertBox.className = 'alert-banner alert-warn';
-    alertBox.textContent = 'Please enter some text to protect.';
+    showOnScreenNotice('lekhAlert', 'warn', t('msgEmpty'));
     return;
   }
   const fullPayload = 'BK:' + tag + '|';
@@ -707,29 +719,37 @@ function encodeLekhKavach() {
   const out = words.map((w, idx) => idx === 0 ? w + zwMap : w + '\u200D').join(' ');
   document.getElementById('lekhOutput').value = out;
   document.getElementById('lekhOutputBox').style.display = 'block';
-  alertBox.className = 'alert-banner alert-success';
-  alertBox.textContent = 'Invisible watermark for "' + tag + '" and anti-scraper traps embedded.';
+  showOnScreenNotice('lekhAlert', 'success', t('msgEncoded'));
 }
-function copyLekhOutput() {
+async function copyLekhOutput() {
   const out = document.getElementById('lekhOutput');
-  if (!out.value) return;
-  out.select();
-  document.execCommand('copy');
-  const alertBox = document.getElementById('lekhAlert');
-  alertBox.className = 'alert-banner alert-info';
-  alertBox.textContent = 'Protected text copied to clipboard with invisible steganographic layer intact.';
+  if (!out.value) {
+    showOnScreenNotice('lekhAlert', 'warn', t('msgCopyFirst'));
+    return;
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(out.value);
+    } else {
+      out.select();
+      document.execCommand('copy');
+    }
+    showOnScreenNotice('lekhAlert', 'success', t('msgCopied'));
+  } catch (e) {
+    out.select();
+    document.execCommand('copy');
+    showOnScreenNotice('lekhAlert', 'success', t('msgCopied'));
+  }
 }
 function decodeLekhKavach() {
   const suspect = document.getElementById('lekhVerifyInput').value;
-  const alertBox = document.getElementById('lekhAlert');
   let bits = '';
   for (let ch of suspect) {
     if (ch === '\u200B') bits += '1';
     else if (ch === '\u200C') bits += '0';
   }
   if (bits.length < 24) {
-    alertBox.className = 'alert-banner alert-warn';
-    alertBox.textContent = 'No Bharat Kavach steganographic signature detected in the pasted text.';
+    showOnScreenNotice('lekhAlert', 'warn', t('msgNoTag'));
     return;
   }
   let decoded = '';
@@ -738,11 +758,9 @@ function decodeLekhKavach() {
   }
   const match = decoded.match(/BK:([^|]+)\|/);
   if (match) {
-    alertBox.className = 'alert-banner alert-success';
-    alertBox.textContent = 'Forensic Match Confirmed! Hidden Recipient Trace Tag: ' + match[1];
+    showOnScreenNotice('lekhAlert', 'success', t('msgFound') + match[1]);
   } else {
-    alertBox.className = 'alert-banner alert-warn';
-    alertBox.textContent = 'Partial watermark bits found, but signature header was altered.';
+    showOnScreenNotice('lekhAlert', 'warn', t('msgNoTag'));
   }
 }
 
